@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProfitMeter Pro — E-Commerce Profit, Bundle &amp; Cashflow Toolkit</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --bg-mesh: radial-gradient(circle at 12% 0%, rgba(79, 70, 229, 0.08), transparent 42%),
+                 radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.07), transparent 38%);
+      --surface: #ffffff;
+      --surface-elevated: #ffffff;
+      --surface-subtle: #f1f4f9;
+      --surface-hover: #e9eef6;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --header-bg: linear-gradient(135deg, #0b1120 0%, #172038 55%, #1e1b4b 100%);
+      --header-text: #f8fafc;
+      --header-muted: #94a3b8;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-glow: rgba(79, 70, 229, 0.22);
+      --emerald: #059669;
+      --emerald-bright: #10b981;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.09);
+      --track-bg: #e2e8f0;
+    }
+
+    body.dark {
+      --bg: #070b14;
+      --bg-mesh: radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.16), transparent 45%),
+                 radial-gradient(circle at 85% 5%, rgba(16, 185, 129, 0.12), transparent 40%);
+      --surface: #0f172a;
+      --surface-elevated: #141e33;
+      --surface-subtle: #182338;
+      --surface-hover: #21304d;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --header-bg: linear-gradient(135deg, #04070e 0%, #0d1426 60%, #191642 100%);
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-glow: rgba(99, 102, 241, 0.32);
+      --emerald: #34d399;
+      --emerald-bright: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --rose: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.12);
+      --rose-border: rgba(244, 63, 94, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --track-bg: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Executive Dark Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 24px rgba(2, 6, 23, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.45);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--header-text);
+    }
+
+    .pro-pill {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--header-muted);
+      display: block;
+      margin-top: -1px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .region-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .region-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .region-btn:hover {
+      color: #fff;
+    }
+
+    .region-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .topbar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .topbar-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Nav Tabs */
+    .tabbar-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tabbar {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 13px 14px;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-tag {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+
+    .btn-sm {
+      font-size: 0.77rem;
+      padding: 6px 11px;
+    }
+
+    .btn-danger {
+      color: var(--rose);
+      border-color: var(--rose-border);
+      background: var(--rose-bg);
+    }
+
+    .btn-danger:hover {
+      filter: brightness(0.96);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(330px, 430px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .card-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      display: block;
+    }
+
+    /* Presets */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .preset-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .preset-pill.active {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 3px 10px var(--primary-glow);
+    }
+
+    /* Form Controls */
+    .form-section-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      margin: 16px 0 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .form-section-label:first-of-type {
+      margin-top: 6px;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix,
+    .input-suffix {
+      position: absolute;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
+    .input-prefix { left: 11px; }
+    .input-suffix { right: 11px; }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      transition: all 0.16s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .has-prefix input { padding-left: 26px; }
+    .has-suffix input { padding-right: 28px; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px var(--primary-glow);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row.hidden { display: none; }
+
+    .form-actions {
+      display: flex;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .form-actions .btn-primary { flex: 1; }
+
+    /* Right Dashboard */
+    .dashboard-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .status-banner {
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-banner.healthy {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .status-banner.warning {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .status-banner.danger {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .status-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      margin-top: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    }
+
+    .healthy .status-dot { background: var(--emerald-bright); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22); }
+    .warning .status-dot { background: var(--amber); box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22); }
+    .danger .status-dot { background: var(--rose); box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.22); }
+
+    .status-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .status-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .kpi-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 17px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6366f1, #06b6d4);
+      opacity: 0.75;
+    }
+
+    .kpi-card.kpi-emerald::before { background: linear-gradient(90deg, #10b981, #34d399); }
+    .kpi-card.kpi-indigo::before { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .kpi-card.kpi-amber::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .kpi-card.kpi-sky::before { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
+
+    .kpi-card.highlight {
+      border-color: var(--primary);
+    }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .kpi-value.positive { color: var(--emerald); }
+    .kpi-value.negative { color: var(--rose); }
+    .kpi-value.accent { color: var(--primary); }
+
+    .kpi-meta {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Visual Graphics Panel (Donut + ROAS Gauge + Stacked Bar) */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr) 185px;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .chart-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .chart-caption {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stacked-bar {
+      width: 100%;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface-subtle);
+      margin: 4px 0 14px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .seg-cogs { background: #6366f1; }
+    .seg-ship { background: #f59e0b; }
+    .seg-tax { background: #64748b; }
+    .seg-ads { background: #ec4899; }
+    .seg-profit { background: #10b981; }
+    .seg-loss { background: #e11d48; }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 0.77rem;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-val {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Two-column lower dashboard */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    /* What-if simulator */
+    .sim-row {
+      margin-bottom: 14px;
+    }
+
+    .sim-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .sim-badge {
+      color: var(--primary);
+      font-weight: 700;
+      background: var(--primary-soft);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .sim-result {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary-soft) 0%, rgba(16, 185, 129, 0.08) 100%);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sim-result-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .sim-result-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .sim-delta {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--emerald);
+      background: var(--surface);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--emerald-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Monthly P&L list */
+    .pnl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pnl-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .pnl-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      padding-top: 4px;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .pnl-label { color: var(--text-muted); }
+    .pnl-val { font-weight: 700; color: var(--text); }
+    .pnl-val.warn { color: var(--rose); }
+    .pnl-val.good { color: var(--emerald); }
+
+    /* Bundle cards */
+    .bundle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease;
+    }
+
+    .bundle-card:hover { transform: translateY(-2px); }
+
+    .bundle-card.best {
+      border: 2px solid var(--emerald-bright);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--emerald-bg) 100%);
+    }
+
+    .bundle-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bundle-title { font-size: 0.96rem; font-weight: 700; }
+
+    .bundle-price {
+      font-size: 1.62rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.025em;
+    }
+
+    .bundle-stat {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .bundle-stat strong { color: var(--text); }
+
+    /* Cashflow bars */
+    .cf-bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .cf-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .cf-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cf-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .cf-fill.indigo { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .cf-fill.amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .cf-fill.emerald { background: linear-gradient(90deg, #059669, #34d399); }
+    .cf-fill.rose { background: linear-gradient(90deg, #e11d48, #fb7185); }
+
+    /* Saved SKUs Table */
+    .sku-section { margin-top: 22px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 660px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+      background: var(--surface-subtle);
+      font-weight: 700;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-subtle); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-good { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-warn { background: var(--amber-bg); color: var(--amber); }
+    .badge-bad { background: var(--rose-bg); color: var(--rose); }
+    .badge-info { background: var(--primary-soft); color: var(--primary); }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--text-soft);
+      font-size: 0.84rem;
+    }
+
+    .row-actions { display: flex; gap: 6px; }
+
+    .context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 11px 17px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden-input { display: none; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      margin-top: 24px;
+      padding-bottom: 18px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .visual-grid {
+        grid-template-columns: 1fr;
+      }
+      .visual-grid .chart-box {
+        flex-direction: row;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px; }
+      .split-grid { grid-template-columns: 1fr; }
+      .input-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .kpi-value { font-size: 1.2rem; }
+    }
+
+    /* Print / PDF Styling */
+    @media print {
+      .topbar-actions, .tabbar-wrap, .preset-row, .form-actions, .row-actions, #csvControls, .toast {
+        display: none !important;
+      }
+      body, body.dark {
+        background: #fff !important;
+        color: #0f172a !important;
+      }
+      .card, .kpi-card, .bundle-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <path d="m19 9-5 5-4-4-3 3"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">ProfitMeter</span>
+            <span class="pro-pill">FREE LITE</span>
+          </div>
+          <span class="brand-sub">E-Commerce Profit, Bundle &amp; Cashflow Command Center</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="region-switch" role="group" aria-label="Region Mode">
+          <button type="button" class="region-btn active" id="btnModeIndia">India (&#8377; INR)</button>
+          <button type="button" class="region-btn" id="btnModeGlobal">Global ($ USD)</button>
+        </div>
+        <button type="button" class="topbar-btn" id="btnTheme" title="Toggle Dark or Light Mode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button type="button" class="topbar-btn" id="btnPrint">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar-wrap" aria-label="Toolkit Modules">
+    <div class="tabbar">
+      <button type="button" class="nav-tab active" data-tab="tabProfit" id="navTabProfit">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>
+        1. Profit &amp; ROAS Calculator
+      </button>
+      <button type="button" class="nav-tab" data-tab="tabBundle" id="navTabBundle">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+        2. Bundle &amp; Prepaid Optimizer <span class="tab-tag">AOV Boost</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="tabCashflow" id="navTabCashflow">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+        3. Cashflow &amp; Scale Planner <span class="tab-tag">Runway</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: PROFIT & ROAS CALCULATOR ==================== -->
+    <div class="tab-panel active" id="tabProfit">
+      <div class="main-grid">
+        <!-- LEFT: INPUTS -->
+        <section class="card" aria-label="Product Inputs">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              </span>
+              <div>
+                <h2 class="card-title">Unit Economics Inputs</h2>
+                <span class="card-subtitle">Pick a 2026 preset or enter your exact store numbers</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preset-row" id="presetContainer"></div>
+
+          <div class="input-grid">
+            <div class="field full">
+              <label for="skuName">Product / SKU Name</label>
+              <input type="text" id="skuName" value="Vitamin C Glow Serum 30ml" placeholder="e.g., Wireless Earbuds" />
+            </div>
+          </div>
+
+          <div class="form-section-label">Pricing &amp; Product Costs</div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="sellingPrice">Selling Price</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix curr-sym">&#8377;</span>
+                <input type="number" id="sellingPrice" min="0" step="any" value="1299" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cogs">Product Cost (COGS)</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix curr-sym">&#8377;</span>
+                <input type="number" id="cogs" min="0" step="any" value="340" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="packaging">Packaging / Order</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix curr-sym">&#8377;</span>
+                <input type="number" id="packaging" min="0" step="any" value="35" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="taxPct" id="lblTax">GST Included (%)</label>
+              <div class="input-wrap has-suffix">
+                <input type="number" id="taxPct" min="0" max="50" step="any" value="12" />
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section-label">Shipping, Fees &amp; Returns</div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="shipFwd" id="lblShipFwd">Forward Shipping</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix curr-sym">&#8377;</span>
+                <input type="number" id="shipFwd" min="0" step="any" value="75" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="shipRev" id="lblShipRev">RTO / Return Ship</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix curr-sym">&#8377;</span>
+                <input type="number" id="shipRev" min="0" step="any" value="65" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="feePct" id="lblFee">Referral / COD Fee (%)</label>
+              <div class="input-wrap has-suffix">
+                <input type="number" id="feePct" min="0" max="60" step="any" value="3.5" />
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fixedFee" id="lblFixedFee">Closing / Fixed Fee</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix curr-sym">&#8377;</span>
+                <input type="number" id="fixedFee" min="0" step="any" value="0" />
+              </div>
+            </div>
+            <div class="field full">
+              <label for="rtoPct" id="lblRto">RTO / Return Rate</label>
+              <div class="input-wrap has-suffix">
+                <input type="number" id="rtoPct" min="0" max="90" step="any" value="22" />
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+          </div>
+          <label class="checkbox-row" id="gstOnFeesWrap">
+            <input type="checkbox" id="gstOnFees" />
+            <span><strong>Add 18% GST on Marketplace &amp; Shipping Fees</strong> (Check if non-GST seller / cash-settlement view; uncheck if claiming ITC)</span>
+          </label>
+
+          <div class="form-section-label">Ads &amp; Daily Volume</div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="cpa">Ad Cost / Order (CPA)</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix curr-sym">&#8377;</span>
+                <input type="number" id="cpa" min="0" step="any" value="280" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="dailyOrders">Orders Placed / Day</label>
+              <input type="number" id="dailyOrders" min="1" step="1" value="25" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="btnSaveSku">Save SKU to Compare</button>
+            <button type="button" class="btn" id="btnReset">Reset</button>
+          </div>
+        </section>
+
+        <!-- RIGHT: DASHBOARD -->
+        <section class="dashboard-stack" aria-label="Profit Dashboard">
+          <div class="status-banner healthy" id="statusBanner">
+            <div class="status-dot"></div>
+            <div>
+              <div class="status-title" id="statusTitle">Profitable Unit Economics</div>
+              <div class="status-desc" id="statusDesc">Calculating your real margins...</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-emerald">
+              <div class="kpi-label">Net Profit / Order</div>
+              <div class="kpi-value positive" id="kpiNetProfit">&#8377;0</div>
+              <div class="kpi-meta" id="kpiMargin">0% net margin</div>
+            </div>
+            <div class="kpi-card kpi-indigo">
+              <div class="kpi-label">Break-Even ROAS</div>
+              <div class="kpi-value accent" id="kpiBeRoas">0.00x</div>
+              <div class="kpi-meta" id="kpiCurrRoas">Current: 0.00x</div>
+            </div>
+            <div class="kpi-card kpi-amber">
+              <div class="kpi-label">Max Affordable CPA</div>
+              <div class="kpi-value" id="kpiMaxCpa">&#8377;0</div>
+              <div class="kpi-meta" id="kpiCpaBuffer">Buffer: &#8377;0</div>
+            </div>
+            <div class="kpi-card kpi-sky">
+              <div class="kpi-label">Monthly Net Profit</div>
+              <div class="kpi-value positive" id="kpiMonthlyProfit">&#8377;0</div>
+              <div class="kpi-meta" id="kpiMonthlyOrders">0 delivered / mo</div>
+            </div>
+          </div>
+
+          <!-- Visual Breakdown + Live SVG Donut & ROAS Safety Gauge -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                </span>
+                <div>
+                  <h3 class="card-title">Live Unit Economics Breakdown &amp; ROAS Gauge</h3>
+                  <span class="card-subtitle">Realized average per placed order (accounting for returns/RTO)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="visual-grid">
+              <div class="chart-box">
+                <div id="donutChartWrap"></div>
+                <span class="chart-caption">Profit Share</span>
+              </div>
+
+              <div>
+                <div class="stacked-bar" id="stackedBar" role="img" aria-label="Cost breakdown bar"></div>
+                <div class="legend-grid" id="legendGrid"></div>
+              </div>
+
+              <div class="chart-box">
+                <div id="roasGaugeWrap"></div>
+                <span class="chart-caption">ROAS Safety Zone</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">What-If Profit Simulator</h3>
+                  <span class="card-subtitle">Drag levers to preview instant monthly upside</span>
+                </div>
+                <button type="button" class="btn btn-sm" id="btnResetSim">Reset Sliders</button>
+              </div>
+
+              <div class="sim-row">
+                <div class="sim-row-head">
+                  <span id="simRtoLabel">Cut RTO / Return Rate by</span>
+                  <span class="sim-badge" id="simRtoVal">0%</span>
+                </div>
+                <input type="range" id="simRto" min="0" max="20" step="1" value="0" />
+              </div>
+
+              <div class="sim-row">
+                <div class="sim-row-head">
+                  <span>Increase Selling Price / AOV by</span>
+                  <span class="sim-badge" id="simPriceVal">+0%</span>
+                </div>
+                <input type="range" id="simPrice" min="0" max="30" step="1" value="0" />
+              </div>
+
+              <div class="sim-row">
+                <div class="sim-row-head">
+                  <span>Lower Ad CPA by</span>
+                  <span class="sim-badge" id="simCpaVal">0%</span>
+                </div>
+                <input type="range" id="simCpa" min="0" max="35" step="1" value="0" />
+              </div>
+
+              <div class="sim-result">
+                <div>
+                  <div class="sim-result-label">Simulated Monthly Profit</div>
+                  <div class="sim-result-val" id="simMonthlyVal">&#8377;0</div>
+                </div>
+                <div class="sim-delta" id="simDeltaVal">+&#8377;0 / mo</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">30-Day Scale Projection</h3>
+                  <span class="card-subtitle">Cashflow &amp; return leakage at current daily volume</span>
+                </div>
+              </div>
+              <div class="pnl-list" id="pnlList"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SAVED SKUS & CSV IMPORT/EXPORT -->
+      <section class="card sku-section" aria-label="Saved SKUs Comparison">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Saved SKUs &amp; Bulk CSV Comparison</h3>
+            <span class="card-subtitle">Compare multiple products side by side, or import/export via CSV</span>
+          </div>
+          <div class="topbar-actions" id="csvControls">
+            <button type="button" class="btn btn-sm" id="btnSampleCsv">Sample CSV</button>
+            <button type="button" class="btn btn-sm" id="btnImportCsv">Import CSV</button>
+            <input type="file" id="csvFileInput" accept=".csv,text/csv" class="hidden-input" />
+            <button type="button" class="btn btn-sm" id="btnExportCsv">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU Name</th>
+                <th>Mode</th>
+                <th>Price</th>
+                <th>Return/RTO</th>
+                <th>BE ROAS</th>
+                <th>Net / Order</th>
+                <th>Monthly Profit</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="skuTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: BUNDLE & PREPAID OPTIMIZER (PRO) ==================== -->
+    <div class="tab-panel" id="tabBundle">
+      <div class="card" style="text-align:center; padding: 44px 24px; max-width: 720px; margin: 12px auto;">
+        <span class="badge badge-info" style="margin-bottom: 12px;">PRO MODULE</span>
+        <h2 class="card-title" style="font-size: 1.4rem; margin-bottom: 10px;">Unlock Bundle &amp; Prepaid UPI Profit Optimizer</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 540px; margin: 0 auto 22px;">
+          Compare Single-Unit vs. Buy-2 and Buy-3 bundle profits at a fixed Ad CPA, and calculate whether offering a 5% UPI/prepaid discount outperforms COD RTO losses. Included in the one-time ProfitMeter Pro Toolkit (zero monthly fees).
+        </p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a href="https://topmate.io/stackpulse/2437487" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">Get India Edition (&#8377;399 One-Time)</a>
+          <a href="https://stackpulse00.gumroad.com/l/profitmeter-pro" target="_blank" rel="noopener" class="btn" style="text-decoration:none;">Get Global Edition ($15 One-Time)</a>
+        </div>
+        <p style="font-size:0.76rem; color:var(--text-soft); margin-top:14px;">Includes offline Pro app, Cashflow Planner, CSV Bulk Import, and 2026 Profit Playbook.</p>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: CASHFLOW & SCALE PLANNER (PRO) ==================== -->
+    <div class="tab-panel" id="tabCashflow">
+      <div class="card" style="text-align:center; padding: 44px 24px; max-width: 720px; margin: 12px auto;">
+        <span class="badge badge-info" style="margin-bottom: 12px;">PRO MODULE</span>
+        <h2 class="card-title" style="font-size: 1.4rem; margin-bottom: 10px;">Unlock Working Capital &amp; Cashflow Runway Planner</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 540px; margin: 0 auto 22px;">
+          Model exact cash locked during 7&ndash;14 day COD/courier settlement delays, find your Max Safe Daily Orders before cash hits zero, and reverse-engineer the exact ad budget for your monthly profit goal.
+        </p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a href="https://topmate.io/stackpulse/2437487" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">Get India Edition (&#8377;399 One-Time)</a>
+          <a href="https://stackpulse00.gumroad.com/l/profitmeter-pro" target="_blank" rel="noopener" class="btn" style="text-decoration:none;">Get Global Edition ($15 One-Time)</a>
+        </div>
+        <p style="font-size:0.76rem; color:var(--text-soft); margin-top:14px;">One-time purchase &middot; Runs 100% locally in your browser.</p>
+      </div>
+    </div>
+
+    <p class="footer-note">
+      ProfitMeter Lite runs 100% locally in your browser &mdash; upgrade to ProfitMeter Pro for Bundle Optimizer, Cashflow Planner &amp; Playbook.
+    </p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "profitmeter_saved_skus_v1";
+      const THEME_KEY = "profitmeter_theme_v1";
+
+      const MODES = {
+        india: {
+          code: "india",
+          symbol: "\u20B9",
+          locale: "en-IN",
+          decimals: 0,
+          defaults: {
+            extraShipUnit: 15,
+            workingCapital: 250000,
+            payoutDays: 12,
+            invDays: 15,
+            targetProfit: 300000
+          },
+          labels: {
+            tax: "GST Included (%)",
+            shipFwd: "Forward Shipping",
+            shipRev: "RTO / Return Ship",
+            fee: "Referral / COD Fee (%)",
+            fixedFee: "Closing / Fixed Fee",
+            rto: "RTO / Return Rate",
+            simRto: "Cut RTO / Return Rate by",
+            prepaidTitle: "Prepaid / UPI Incentive Profit Calculator",
+            prepaidSub: "Should you give a small discount to convert COD buyers into Prepaid orders (slashing RTO)? Test the exact math."
+          },
+          presets: [
+            {
+              id: "in_d2c",
+              label: "Indian D2C (COD)",
+              skuName: "Vitamin C Glow Serum 30ml",
+              sellingPrice: 1299,
+              cogs: 340,
+              packaging: 35,
+              taxPct: 12,
+              shipFwd: 75,
+              shipRev: 65,
+              feePct: 3.5,
+              fixedFee: 0,
+              gstOnFees: false,
+              rtoPct: 22,
+              cpa: 280,
+              dailyOrders: 25
+            },
+            {
+              id: "in_amz",
+              label: "Amazon.in (<\u20B91K \u00B7 0% Ref)",
+              skuName: "Stainless Steel Bottle 1L",
+              sellingPrice: 899,
+              cogs: 260,
+              packaging: 20,
+              taxPct: 12,
+              shipFwd: 65,
+              shipRev: 65,
+              feePct: 0,
+              fixedFee: 30,
+              gstOnFees: false,
+              rtoPct: 10,
+              cpa: 110,
+              dailyOrders: 30
+            },
+            {
+              id: "in_amz_over1k",
+              label: "Amazon.in (>\u20B91K)",
+              skuName: "Smart Posture Belt",
+              sellingPrice: 1499,
+              cogs: 420,
+              packaging: 25,
+              taxPct: 18,
+              shipFwd: 85,
+              shipRev: 85,
+              feePct: 12,
+              fixedFee: 55,
+              gstOnFees: false,
+              rtoPct: 10,
+              cpa: 160,
+              dailyOrders: 20
+            },
+            {
+              id: "in_meesho",
+              label: "Meesho (0% Comm)",
+              skuName: "Cotton Kurti Set",
+              sellingPrice: 499,
+              cogs: 165,
+              packaging: 18,
+              taxPct: 5,
+              shipFwd: 68,
+              shipRev: 110,
+              feePct: 0,
+              fixedFee: 0,
+              gstOnFees: true,
+              rtoPct: 18,
+              cpa: 45,
+              dailyOrders: 40
+            }
+          ]
+        },
+        global: {
+          code: "global",
+          symbol: "$",
+          locale: "en-US",
+          decimals: 2,
+          defaults: {
+            extraShipUnit: 1.5,
+            workingCapital: 8000,
+            payoutDays: 4,
+            invDays: 20,
+            targetProfit: 10000
+          },
+          labels: {
+            tax: "Sales Tax / VAT (%)",
+            shipFwd: "Shipping / Fulfillment",
+            shipRev: "Return Handling Cost",
+            fee: "Stripe / Referral Fee (%)",
+            fixedFee: "Fixed Tx / Order Fee",
+            rto: "Refund / Return Rate",
+            simRto: "Cut Refund / Return Rate by",
+            prepaidTitle: "Final-Sale / Store-Credit Discount Calculator",
+            prepaidSub: "Test offering a small checkout discount for non-returnable / store-credit-only orders to slash refund leakage."
+          },
+          presets: [
+            {
+              id: "gl_shopify",
+              label: "Shopify D2C Brand",
+              skuName: "Ergonomic Desk Mat",
+              sellingPrice: 49,
+              cogs: 11.5,
+              packaging: 1.5,
+              taxPct: 0,
+              shipFwd: 5.5,
+              shipRev: 6,
+              feePct: 2.9,
+              fixedFee: 0.30,
+              gstOnFees: false,
+              rtoPct: 6,
+              cpa: 14,
+              dailyOrders: 20
+            },
+            {
+              id: "gl_fba",
+              label: "Amazon US FBA",
+              skuName: "Silicone Kitchen Set",
+              sellingPrice: 34.99,
+              cogs: 7.5,
+              packaging: 0.8,
+              taxPct: 0,
+              shipFwd: 5.4,
+              shipRev: 4,
+              feePct: 15,
+              fixedFee: 0,
+              gstOnFees: false,
+              rtoPct: 8,
+              cpa: 6.5,
+              dailyOrders: 35
+            },
+            {
+              id: "gl_drop",
+              label: "Dropshipping Store",
+              skuName: "LED Posture Corrector",
+              sellingPrice: 39.99,
+              cogs: 13,
+              packaging: 0,
+              taxPct: 0,
+              shipFwd: 4.5,
+              shipRev: 0,
+              feePct: 2.9,
+              fixedFee: 0.30,
+              gstOnFees: false,
+              rtoPct: 5,
+              cpa: 13.5,
+              dailyOrders: 15
+            }
+          ]
+        }
+      };
+
+      let currentMode = "india";
+      let activePresetId = "in_d2c";
+      let savedSkus = [];
+
+      const el = {
+        btnModeIndia: document.getElementById("btnModeIndia"),
+        btnModeGlobal: document.getElementById("btnModeGlobal"),
+        btnTheme: document.getElementById("btnTheme"),
+        themeLabel: document.getElementById("themeLabel"),
+        themeIcon: document.getElementById("themeIcon"),
+        btnPrint: document.getElementById("btnPrint"),
+        presetContainer: document.getElementById("presetContainer"),
+        skuName: document.getElementById("skuName"),
+        sellingPrice: document.getElementById("sellingPrice"),
+        cogs: document.getElementById("cogs"),
+        packaging: document.getElementById("packaging"),
+        taxPct: document.getElementById("taxPct"),
+        shipFwd: document.getElementById("shipFwd"),
+        shipRev: document.getElementById("shipRev"),
+        feePct: document.getElementById("feePct"),
+        fixedFee: document.getElementById("fixedFee"),
+        gstOnFees: document.getElementById("gstOnFees"),
+        gstOnFeesWrap: document.getElementById("gstOnFeesWrap"),
+        rtoPct: document.getElementById("rtoPct"),
+        cpa: document.getElementById("cpa"),
+        dailyOrders: document.getElementById("dailyOrders"),
+        lblTax: document.getElementById("lblTax"),
+        lblShipFwd: document.getElementById("lblShipFwd"),
+        lblShipRev: document.getElementById("lblShipRev"),
+        lblFee: document.getElementById("lblFee"),
+        lblFixedFee: document.getElementById("lblFixedFee"),
+        lblRto: document.getElementById("lblRto"),
+        simRtoLabel: document.getElementById("simRtoLabel"),
+        btnSaveSku: document.getElementById("btnSaveSku"),
+        btnReset: document.getElementById("btnReset"),
+        statusBanner: document.getElementById("statusBanner"),
+        statusTitle: document.getElementById("statusTitle"),
+        statusDesc: document.getElementById("statusDesc"),
+        kpiNetProfit: document.getElementById("kpiNetProfit"),
+        kpiMargin: document.getElementById("kpiMargin"),
+        kpiBeRoas: document.getElementById("kpiBeRoas"),
+        kpiCurrRoas: document.getElementById("kpiCurrRoas"),
+        kpiMaxCpa: document.getElementById("kpiMaxCpa"),
+        kpiCpaBuffer: document.getElementById("kpiCpaBuffer"),
+        kpiMonthlyProfit: document.getElementById("kpiMonthlyProfit"),
+        kpiMonthlyOrders: document.getElementById("kpiMonthlyOrders"),
+        donutChartWrap: document.getElementById("donutChartWrap"),
+        roasGaugeWrap: document.getElementById("roasGaugeWrap"),
+        stackedBar: document.getElementById("stackedBar"),
+        legendGrid: document.getElementById("legendGrid"),
+        simRto: document.getElementById("simRto"),
+        simPrice: document.getElementById("simPrice"),
+        simCpa: document.getElementById("simCpa"),
+        simRtoVal: document.getElementById("simRtoVal"),
+        simPriceVal: document.getElementById("simPriceVal"),
+        simCpaVal: document.getElementById("simCpaVal"),
+        simMonthlyVal: document.getElementById("simMonthlyVal"),
+        simDeltaVal: document.getElementById("simDeltaVal"),
+        btnResetSim: document.getElementById("btnResetSim"),
+        pnlList: document.getElementById("pnlList"),
+        skuTableBody: document.getElementById("skuTableBody"),
+        btnSampleCsv: document.getElementById("btnSampleCsv"),
+        btnImportCsv: document.getElementById("btnImportCsv"),
+        csvFileInput: document.getElementById("csvFileInput"),
+        btnExportCsv: document.getElementById("btnExportCsv"),
+        toast: document.getElementById("toast")
+      };
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          el.toast.classList.remove("show");
+        }, 2600);
+      }
+
+      function num(inputEl) {
+        const v = parseFloat(inputEl.value);
+        return Number.isFinite(v) && v >= 0 ? v : 0;
+      }
+
+      function formatCurrency(val, modeKey) {
+        const m = MODES[modeKey || currentMode];
+        const abs = Math.abs(val);
+        const formatted = abs.toLocaleString(m.locale, {
+          minimumFractionDigits: m.decimals,
+          maximumFractionDigits: m.decimals
+        });
+        return (val < 0 ? "-" : "") + m.symbol + formatted;
+      }
+
+      function applyTheme(isDark) {
+        document.body.classList.toggle("dark", isDark);
+        el.themeLabel.textContent = isDark ? "Light" : "Dark";
+        el.themeIcon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>';
+        try {
+          localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+        } catch (e) {
+          // Ignore
+        }
+        updateAll();
+      }
+
+      function renderDonutSvg(segments, totalBar, netMarginPct, isProfitable) {
+        const size = 136;
+        const r = 48;
+        const cx = size / 2;
+        const cy = size / 2;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+
+        const arcs = segments
+          .filter((s) => s.val > 0)
+          .map((s) => {
+            const frac = s.val / totalBar;
+            const dash = frac * circ;
+            const strokeDasharray = dash.toFixed(2) + " " + (circ - dash).toFixed(2);
+            const dashOffset = (-offset).toFixed(2);
+            offset += dash;
+            return (
+              '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + s.color +
+              '" stroke-width="14" stroke-dasharray="' + strokeDasharray +
+              '" stroke-dashoffset="' + dashOffset + '" transform="rotate(-90 ' + cx + " " + cy + ')" />'
+            );
+          })
+          .join("");
+
+        const centerColor = isProfitable ? "#10b981" : "#e11d48";
+        const textFill = document.body.classList.contains("dark") ? "#f1f5f9" : "#0f172a";
+        const subFill = document.body.classList.contains("dark") ? "#94a3b8" : "#64748b";
+        const centerLabel = (netMarginPct >= 0 ? "" : "") + netMarginPct.toFixed(1) + "%";
+
+        el.donutChartWrap.innerHTML =
+          '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + " " + size + '" role="img" aria-label="Margin donut chart">' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="var(--track-bg)" stroke-width="14" />' +
+          arcs +
+          '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + centerColor + '">' + centerLabel + "</text>" +
+          '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" font-size="9.5" font-weight="600" fill="' + subFill + '">NET MARGIN</text>' +
+          "</svg>";
+      }
+
+      function renderRoasGaugeSvg(currRoas, beRoas) {
+        const w = 172;
+        const h = 104;
+        const cx = w / 2;
+        const cy = 84;
+        const r = 62;
+        const arcLen = Math.PI * r;
+
+        let ratio = 0;
+        let statusColor = "#e11d48";
+        let ratioText = "N/A";
+        let subText = "Check Costs";
+
+        if (beRoas === null) {
+          ratio = 0.08;
+          statusColor = "#e11d48";
+          ratioText = "LOSS";
+          subText = "Fix Unit Cost";
+        } else if (currRoas === null) {
+          ratio = 1;
+          statusColor = "#10b981";
+          ratioText = "ORGANIC";
+          subText = "BE: " + beRoas.toFixed(2) + "x";
+        } else {
+          const perf = currRoas / beRoas;
+          ratio = Math.max(0.05, Math.min(1, perf / 2));
+          if (perf < 1) {
+            statusColor = "#e11d48";
+            subText = "Below BE (" + beRoas.toFixed(2) + "x)";
+          } else if (perf < 1.35) {
+            statusColor = "#f59e0b";
+            subText = "Near BE (" + beRoas.toFixed(2) + "x)";
+          } else {
+            statusColor = "#10b981";
+            subText = "BE: " + beRoas.toFixed(2) + "x";
+          }
+          ratioText = currRoas.toFixed(2) + "x";
+        }
+
+        const fillDash = (ratio * arcLen).toFixed(2);
+        const subFill = document.body.classList.contains("dark") ? "#94a3b8" : "#64748b";
+
+        el.roasGaugeWrap.innerHTML =
+          '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="ROAS safety gauge">' +
+          '<path d="M ' + (cx - r) + " " + cy + " A " + r + " " + r + " 0 0 1 " + (cx + r) + " " + cy + '" fill="none" stroke="var(--track-bg)" stroke-width="13" stroke-linecap="round" />' +
+          '<path d="M ' + (cx - r) + " " + cy + " A " + r + " " + r + " 0 0 1 " + (cx + r) + " " + cy + '" fill="none" stroke="' + statusColor + '" stroke-width="13" stroke-linecap="round" stroke-dasharray="' + fillDash + " " + arcLen.toFixed(2) + '" />' +
+          '<text x="' + cx + '" y="' + (cy - 14) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + statusColor + '">' + ratioText + "</text>" +
+          '<text x="' + cx + '" y="' + (cy + 3) + '" text-anchor="middle" font-size="10" font-weight="600" fill="' + subFill + '">' + subText + "</text>" +
+          "</svg>";
+      }
+
+      function calculateMetrics(data) {
+        const P = Math.max(0, Number(data.sellingPrice) || 0);
+        const cogs = Math.max(0, Number(data.cogs) || 0);
+        const pack = Math.max(0, Number(data.packaging) || 0);
+        const taxPct = Math.min(80, Math.max(0, Number(data.taxPct) || 0));
+        const shipFwd = Math.max(0, Number(data.shipFwd) || 0);
+        const shipRev = Math.max(0, Number(data.shipRev) || 0);
+        const feePct = Math.min(80, Math.max(0, Number(data.feePct) || 0));
+        const fixedFee = Math.max(0, Number(data.fixedFee) || 0);
+        const gstOnFees = Boolean(data.gstOnFees) && (data.mode || currentMode) === "india";
+        const rtoPct = Math.min(95, Math.max(0, Number(data.rtoPct) || 0));
+        const cpa = Math.max(0, Number(data.cpa) || 0);
+        const dailyOrders = Math.max(1, Math.round(Number(data.dailyOrders) || 1));
+
+        const r = rtoPct / 100;
+        const deliveredRate = 1 - r;
+
+        const realizedRev = P * deliveredRate;
+        const taxPerDelivered = taxPct > 0 ? P - P / (1 + taxPct / 100) : 0;
+        const taxCost = taxPerDelivered * deliveredRate;
+        const pctFeeCost = P * (feePct / 100) * deliveredRate;
+        const fixedFeeCost = fixedFee * deliveredRate;
+        const totalFeeCost = pctFeeCost + fixedFeeCost;
+        const shipCostOnly = shipFwd + shipRev * r;
+        const feeGstCost = gstOnFees ? (totalFeeCost + shipCostOnly) * 0.18 : 0;
+        const cogsCost = cogs * deliveredRate;
+        const shipAndPackCost = pack + shipCostOnly;
+
+        const nonAdCosts = cogsCost + shipAndPackCost + taxCost + totalFeeCost + feeGstCost;
+        const maxAffordableCpa = realizedRev - nonAdCosts;
+        const netProfitPerOrder = maxAffordableCpa - cpa;
+        const netMarginPct = realizedRev > 0 ? (netProfitPerOrder / realizedRev) * 100 : 0;
+
+        const breakEvenRoas = maxAffordableCpa > 0 && P > 0 ? P / maxAffordableCpa : null;
+        const currentRoas = cpa > 0 && P > 0 ? P / cpa : null;
+
+        const monthlyPlaced = dailyOrders * 30;
+        const monthlyDelivered = Math.round(monthlyPlaced * deliveredRate);
+        const monthlyReturned = monthlyPlaced - monthlyDelivered;
+        const monthlyRealizedRev = realizedRev * monthlyPlaced;
+        const monthlyAdSpend = cpa * monthlyPlaced;
+        const monthlyRtoLeakage = (pack + shipFwd + shipRev + cpa) * r * monthlyPlaced;
+        const monthlyNetProfit = netProfitPerOrder * monthlyPlaced;
+
+        return {
+          P,
+          r,
+          deliveredRate,
+          realizedRev,
+          cogsCost,
+          shipAndPackCost,
+          taxAndFeeCost: taxCost + totalFeeCost + feeGstCost,
+          cpa,
+          maxAffordableCpa,
+          netProfitPerOrder,
+          netMarginPct,
+          breakEvenRoas,
+          currentRoas,
+          monthlyPlaced,
+          monthlyDelivered,
+          monthlyReturned,
+          monthlyRealizedRev,
+          monthlyAdSpend,
+          monthlyRtoLeakage,
+          monthlyNetProfit
+        };
+      }
+
+      function readFormState() {
+        return {
+          mode: currentMode,
+          skuName: el.skuName.value.trim() || "Untitled SKU",
+          sellingPrice: num(el.sellingPrice),
+          cogs: num(el.cogs),
+          packaging: num(el.packaging),
+          taxPct: num(el.taxPct),
+          shipFwd: num(el.shipFwd),
+          shipRev: num(el.shipRev),
+          feePct: num(el.feePct),
+          fixedFee: num(el.fixedFee),
+          gstOnFees: Boolean(el.gstOnFees.checked),
+          rtoPct: num(el.rtoPct),
+          cpa: num(el.cpa),
+          dailyOrders: Math.max(1, num(el.dailyOrders))
+        };
+      }
+
+      function applyPreset(preset) {
+        activePresetId = preset.id || "";
+        el.skuName.value = preset.skuName;
+        el.sellingPrice.value = preset.sellingPrice;
+        el.cogs.value = preset.cogs;
+        el.packaging.value = preset.packaging;
+        el.taxPct.value = preset.taxPct;
+        el.shipFwd.value = preset.shipFwd;
+        el.shipRev.value = preset.shipRev;
+        el.feePct.value = preset.feePct;
+        el.fixedFee.value = preset.fixedFee || 0;
+        el.gstOnFees.checked = Boolean(preset.gstOnFees);
+        el.rtoPct.value = preset.rtoPct;
+        el.cpa.value = preset.cpa;
+        el.dailyOrders.value = preset.dailyOrders;
+        resetSliders(false);
+        renderPresets();
+        updateAll();
+      }
+
+      function setMode(modeKey, loadFirstPreset) {
+        if (!MODES[modeKey]) return;
+        currentMode = modeKey;
+        const m = MODES[modeKey];
+
+        el.btnModeIndia.classList.toggle("active", modeKey === "india");
+        el.btnModeGlobal.classList.toggle("active", modeKey === "global");
+
+        document.querySelectorAll(".curr-sym").forEach((s) => {
+          s.textContent = m.symbol;
+        });
+
+        el.lblTax.textContent = m.labels.tax;
+        el.lblShipFwd.textContent = m.labels.shipFwd;
+        el.lblShipRev.textContent = m.labels.shipRev;
+        el.lblFee.textContent = m.labels.fee;
+        el.lblFixedFee.textContent = m.labels.fixedFee;
+        el.lblRto.textContent = m.labels.rto;
+        el.gstOnFeesWrap.classList.toggle("hidden", modeKey !== "india");
+        if (modeKey !== "india") el.gstOnFees.checked = false;
+        el.simRtoLabel.textContent = m.labels.simRto;
+        // Pro prepaid labels
+
+        if (loadFirstPreset) {
+          // Pro defaults
+          applyPreset(m.presets[0]);
+        } else {
+          renderPresets();
+          updateAll();
+        }
+      }
+
+      function renderPresets() {
+        const presets = MODES[currentMode].presets;
+        el.presetContainer.innerHTML = "";
+        presets.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "preset-pill" + (activePresetId === p.id ? " active" : "");
+          btn.textContent = p.label;
+          btn.addEventListener("click", () => applyPreset(p));
+          el.presetContainer.appendChild(btn);
+        });
+      }
+
+      function resetSliders(triggerUpdate) {
+        el.simRto.value = 0;
+        el.simPrice.value = 0;
+        el.simCpa.value = 0;
+        if (triggerUpdate !== false) updateAll();
+      }
+
+      function updateAll() {
+        const state = readFormState();
+        const m = calculateMetrics(state);
+
+        el.statusBanner.classList.remove("healthy", "warning", "danger");
+        if (m.netProfitPerOrder <= 0 || m.breakEvenRoas === null) {
+          el.statusBanner.classList.add("danger");
+          el.statusTitle.textContent = "Losing Money on Every Order";
+          el.statusDesc.textContent =
+            m.breakEvenRoas === null
+              ? "Your non-ad costs exceed realized revenue. Raise selling price, lower COGS, or cut returns before running ads."
+              : "Your ad cost (" +
+                formatCurrency(m.cpa) +
+                ") exceeds your max affordable CPA (" +
+                formatCurrency(m.maxAffordableCpa) +
+                "). You lose " +
+                formatCurrency(Math.abs(m.netProfitPerOrder)) +
+                " per order.";
+        } else if (m.netMarginPct < 12) {
+          el.statusBanner.classList.add("warning");
+          el.statusTitle.textContent = "Thin Margin \u2014 Optimize Before Scaling";
+          el.statusDesc.textContent =
+            "Net margin is " +
+            m.netMarginPct.toFixed(1) +
+            "%. Returns/RTO are leaking " +
+            formatCurrency(m.monthlyRtoLeakage) +
+            "/month\u2014use the simulator or Bundle Optimizer tab to widen your cushion.";
+        } else {
+          el.statusBanner.classList.add("healthy");
+          el.statusTitle.textContent = "Healthy, Scalable Unit Economics";
+          el.statusDesc.textContent =
+            (m.currentRoas ? "Your current ROAS (" + m.currentRoas.toFixed(2) + "x) comfortably beats " : "Target ") +
+            "break-even ROAS (" +
+            m.breakEvenRoas.toFixed(2) +
+            "x) with a " +
+            m.netMarginPct.toFixed(1) +
+            "% net margin.";
+        }
+
+        el.kpiNetProfit.textContent = formatCurrency(m.netProfitPerOrder);
+        el.kpiNetProfit.className = "kpi-value " + (m.netProfitPerOrder >= 0 ? "positive" : "negative");
+        el.kpiMargin.textContent = m.netMarginPct.toFixed(1) + "% net margin";
+
+        el.kpiBeRoas.textContent = m.breakEvenRoas ? m.breakEvenRoas.toFixed(2) + "x" : "N/A";
+        el.kpiCurrRoas.textContent =
+          m.currentRoas !== null ? "Current ROAS: " + m.currentRoas.toFixed(2) + "x" : "Organic (Zero Ads)";
+
+        el.kpiMaxCpa.textContent = formatCurrency(m.maxAffordableCpa);
+        const cpaDiff = m.maxAffordableCpa - m.cpa;
+        el.kpiCpaBuffer.textContent =
+          (cpaDiff >= 0 ? "Headroom: +" : "Over by: ") + formatCurrency(Math.abs(cpaDiff));
+
+        el.kpiMonthlyProfit.textContent = formatCurrency(m.monthlyNetProfit);
+        el.kpiMonthlyProfit.className = "kpi-value " + (m.monthlyNetProfit >= 0 ? "positive" : "negative");
+        el.kpiMonthlyOrders.textContent =
+          m.monthlyDelivered.toLocaleString(MODES[currentMode].locale) + " delivered / mo";
+
+        const segments = [
+          { key: "cogs", label: "COGS", val: m.cogsCost, cls: "seg-cogs", color: "#6366f1" },
+          { key: "ship", label: "Ship & RTO", val: m.shipAndPackCost, cls: "seg-ship", color: "#f59e0b" },
+          { key: "tax", label: "Tax & Fees", val: m.taxAndFeeCost, cls: "seg-tax", color: "#64748b" },
+          { key: "ads", label: "Ad Spend", val: m.cpa, cls: "seg-ads", color: "#ec4899" }
+        ];
+        if (m.netProfitPerOrder >= 0) {
+          segments.push({ key: "profit", label: "Net Profit", val: m.netProfitPerOrder, cls: "seg-profit", color: "#10b981" });
+        } else {
+          segments.push({ key: "loss", label: "Net Loss", val: Math.abs(m.netProfitPerOrder), cls: "seg-loss", color: "#e11d48" });
+        }
+
+        const totalBar = segments.reduce((acc, s) => acc + Math.max(0, s.val), 0) || 1;
+        renderDonutSvg(segments, totalBar, m.netMarginPct, m.netProfitPerOrder >= 0);
+        renderRoasGaugeSvg(m.currentRoas, m.breakEvenRoas);
+
+        el.stackedBar.innerHTML = segments
+          .map((s) => {
+            const pct = Math.max(0, (s.val / totalBar) * 100);
+            return '<div class="bar-seg ' + s.cls + '" style="width:' + pct.toFixed(2) + '%" title="' + s.label + ": " + formatCurrency(s.val) + '"></div>';
+          })
+          .join("");
+
+        el.legendGrid.innerHTML = segments
+          .map((s) => {
+            const pct = ((s.val / totalBar) * 100).toFixed(0);
+            return (
+              '<div class="legend-item">' +
+              '<span class="legend-left"><span class="legend-swatch" style="background:' +
+              s.color +
+              '"></span>' +
+              s.label +
+              " (" +
+              pct +
+              "%)</span>" +
+              '<span class="legend-val">' +
+              (s.key === "loss" ? "-" : "") +
+              formatCurrency(s.val) +
+              "</span></div>"
+            );
+          })
+          .join("");
+
+        const rtoCut = Number(el.simRto.value) || 0;
+        const priceBoost = Number(el.simPrice.value) || 0;
+        const cpaCut = Number(el.simCpa.value) || 0;
+
+        el.simRtoVal.textContent = "-" + rtoCut + " pts";
+        el.simPriceVal.textContent = "+" + priceBoost + "%";
+        el.simCpaVal.textContent = "-" + cpaCut + "%";
+
+        const simState = Object.assign({}, state, {
+          rtoPct: Math.max(0, state.rtoPct - rtoCut),
+          sellingPrice: state.sellingPrice * (1 + priceBoost / 100),
+          cpa: state.cpa * (1 - cpaCut / 100)
+        });
+        const simM = calculateMetrics(simState);
+        const deltaMonthly = simM.monthlyNetProfit - m.monthlyNetProfit;
+
+        el.simMonthlyVal.textContent = formatCurrency(simM.monthlyNetProfit);
+        el.simDeltaVal.textContent =
+          (deltaMonthly >= 0 ? "+" : "") + formatCurrency(deltaMonthly) + " / mo";
+
+        const pnlRows = [
+          {
+            label: "Placed / Delivered Orders",
+            val:
+              m.monthlyPlaced.toLocaleString(MODES[currentMode].locale) +
+              " / " +
+              m.monthlyDelivered.toLocaleString(MODES[currentMode].locale),
+            cls: ""
+          },
+          { label: "Realized Monthly Revenue", val: formatCurrency(m.monthlyRealizedRev), cls: "" },
+          { label: "Total Monthly Ad Spend", val: formatCurrency(m.monthlyAdSpend), cls: "" },
+          {
+            label: "RTO / Return Leakage (" + m.monthlyReturned + " orders)",
+            val: "-" + formatCurrency(m.monthlyRtoLeakage),
+            cls: m.monthlyRtoLeakage > 0 ? "warn" : ""
+          },
+          {
+            label: "Estimated Monthly Take-Home",
+            val: formatCurrency(m.monthlyNetProfit),
+            cls: m.monthlyNetProfit >= 0 ? "good" : "warn"
+          }
+        ];
+
+        el.pnlList.innerHTML = pnlRows
+          .map(
+            (r) =>
+              '<div class="pnl-row"><span class="pnl-label">' +
+              r.label +
+              '</span><span class="pnl-val ' +
+              r.cls +
+              '">' +
+              r.val +
+              "</span></div>"
+          )
+          .join("");
+
+        // Pro tabs unlocked in paid edition
+      }
+
+      function loadSavedSkus() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              savedSkus = parsed;
+              return;
+            }
+          }
+        } catch (e) {
+          // Ignore
+        }
+        savedSkus = [];
+      }
+
+      function persistSavedSkus() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedSkus));
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderSkuTable() {
+        if (!savedSkus.length) {
+          el.skuTableBody.innerHTML =
+            '<tr><td colspan="9" class="empty-state">No SKUs saved yet. Click <strong>Save SKU to Compare</strong> above or import a CSV to compare multiple products.</td></tr>';
+          return;
+        }
+
+        el.skuTableBody.innerHTML = savedSkus
+          .map((item) => {
+            const m = calculateMetrics(item);
+            const badgeCls =
+              m.netProfitPerOrder <= 0 ? "badge-bad" : m.netMarginPct < 12 ? "badge-warn" : "badge-good";
+            const badgeText =
+              m.netProfitPerOrder <= 0 ? "Losing" : m.netMarginPct < 12 ? "Thin" : "Healthy";
+
+            return (
+              "<tr>" +
+              "<td><strong>" + escapeHtml(item.skuName) + "</strong></td>" +
+              "<td>" + (item.mode === "global" ? "Global ($)" : "India (&#8377;)") + "</td>" +
+              "<td>" + formatCurrency(item.sellingPrice, item.mode) + "</td>" +
+              "<td>" + item.rtoPct + "%</td>" +
+              "<td>" + (m.breakEvenRoas ? m.breakEvenRoas.toFixed(2) + "x" : "N/A") + "</td>" +
+              "<td>" + formatCurrency(m.netProfitPerOrder, item.mode) + "</td>" +
+              "<td><strong>" + formatCurrency(m.monthlyNetProfit, item.mode) + "</strong></td>" +
+              '<td><span class="badge ' + badgeCls + '">' + badgeText + "</span></td>" +
+              '<td><div class="row-actions">' +
+              '<button type="button" class="btn btn-sm" data-load="' + item.id + '">Load</button>' +
+              '<button type="button" class="btn btn-sm btn-danger" data-del="' + item.id + '">Delete</button>' +
+              "</div></td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      function saveCurrentSku() {
+        const state = readFormState();
+        const entry = Object.assign({ id: "sku_" + Date.now() }, state);
+        savedSkus.unshift(entry);
+        persistSavedSkus();
+        renderSkuTable();
+        showToast('Saved "' + state.skuName + '" to comparison table');
+      }
+
+      function downloadCsv(filename, csvContent) {
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+
+      function exportCsv() {
+        const list = savedSkus.length ? savedSkus : [readFormState()];
+        const headers = [
+          "skuName",
+          "mode",
+          "sellingPrice",
+          "cogs",
+          "packaging",
+          "taxPct",
+          "shipFwd",
+          "shipRev",
+          "feePct",
+          "fixedFee",
+          "gstOnFees",
+          "rtoPct",
+          "cpa",
+          "dailyOrders",
+          "breakEvenRoas",
+          "netProfitPerOrder",
+          "monthlyNetProfit"
+        ];
+        const rows = list.map((item) => {
+          const m = calculateMetrics(item);
+          return [
+            '"' + String(item.skuName).replace(/"/g, '""') + '"',
+            item.mode || currentMode,
+            item.sellingPrice,
+            item.cogs,
+            item.packaging,
+            item.taxPct,
+            item.shipFwd,
+            item.shipRev,
+            item.feePct,
+            item.fixedFee || 0,
+            item.gstOnFees ? "true" : "false",
+            item.rtoPct,
+            item.cpa,
+            item.dailyOrders,
+            m.breakEvenRoas ? m.breakEvenRoas.toFixed(2) : "N/A",
+            m.netProfitPerOrder.toFixed(2),
+            m.monthlyNetProfit.toFixed(2)
+          ].join(",");
+        });
+        downloadCsv("profitmeter-skus.csv", [headers.join(","), ...rows].join("\n"));
+        showToast("Exported " + list.length + " SKU(s) to CSV");
+      }
+
+      function downloadSampleCsv() {
+        const sample = [
+          "skuName,mode,sellingPrice,cogs,packaging,taxPct,shipFwd,shipRev,feePct,fixedFee,gstOnFees,rtoPct,cpa,dailyOrders",
+          '"Herbal Hair Oil 200ml",india,799,190,30,12,70,65,0,30,false,15,180,30',
+          '"Minimalist Leather Wallet",india,1499,420,40,18,80,70,12,55,false,12,310,18',
+          '"Portable Espresso Maker",global,69,16,2,0,6.5,7,2.9,0.30,false,6,18,25'
+        ].join("\n");
+        downloadCsv("profitmeter-sample-import.csv", sample);
+        showToast("Downloaded sample CSV template");
+      }
+
+      function parseCsvLine(line) {
+        const result = [];
+        let cur = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === "," && !inQuotes) {
+            result.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        result.push(cur.trim());
+        return result;
+      }
+
+      function handleCsvImport(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const text = String(ev.target.result || "").trim();
+          if (!text) {
+            showToast("CSV file is empty");
+            return;
+          }
+          const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+          if (lines.length < 2) {
+            showToast("CSV needs a header row and at least 1 product row");
+            return;
+          }
+          const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase());
+          const idx = (name, fallbackIdx) => {
+            const i = headers.indexOf(name.toLowerCase());
+            return i >= 0 ? i : fallbackIdx;
+          };
+
+          let added = 0;
+          for (let r = 1; r < lines.length; r++) {
+            const cols = parseCsvLine(lines[r]);
+            if (cols.length < 4) continue;
+            const modeRaw = (cols[idx("mode", 1)] || currentMode).toLowerCase();
+            const entry = {
+              id: "csv_" + Date.now() + "_" + r,
+              skuName: cols[idx("skuname", 0)] || "Imported SKU " + r,
+              mode: modeRaw === "global" ? "global" : "india",
+              sellingPrice: parseFloat(cols[idx("sellingprice", 2)]) || 0,
+              cogs: parseFloat(cols[idx("cogs", 3)]) || 0,
+              packaging: parseFloat(cols[idx("packaging", 4)]) || 0,
+              taxPct: parseFloat(cols[idx("taxpct", 5)]) || 0,
+              shipFwd: parseFloat(cols[idx("shipfwd", 6)]) || 0,
+              shipRev: parseFloat(cols[idx("shiprev", 7)]) || 0,
+              feePct: parseFloat(cols[idx("feepct", 8)]) || 0,
+              fixedFee: parseFloat(cols[idx("fixedfee", -1)]) || 0,
+              gstOnFees: String(cols[idx("gstonfees", -1)] || "").toLowerCase() === "true",
+              rtoPct: parseFloat(cols[idx("rtopct", 9)]) || 0,
+              cpa: parseFloat(cols[idx("cpa", 10)]) || 0,
+              dailyOrders: Math.max(1, parseInt(cols[idx("dailyorders", 11)], 10) || 10)
+            };
+            savedSkus.unshift(entry);
+            added++;
+          }
+          persistSavedSkus();
+          renderSkuTable();
+          showToast(added ? "Imported " + added + " SKU(s) from CSV" : "No valid rows found in CSV");
+        };
+        reader.readAsText(file);
+      }
+
+      // Tab Switching
+      document.querySelectorAll(".nav-tab").forEach((tabBtn) => {
+        tabBtn.addEventListener("click", () => {
+          const targetId = tabBtn.getAttribute("data-tab");
+          document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          tabBtn.classList.add("active");
+          const panel = document.getElementById(targetId);
+          if (panel) panel.classList.add("active");
+        });
+      });
+
+      el.btnModeIndia.addEventListener("click", () => setMode("india", true));
+      el.btnModeGlobal.addEventListener("click", () => setMode("global", true));
+      el.btnTheme.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
+      el.btnPrint.addEventListener("click", () => window.print());
+
+      [
+        el.skuName,
+        el.sellingPrice,
+        el.cogs,
+        el.packaging,
+        el.taxPct,
+        el.shipFwd,
+        el.shipRev,
+        el.feePct,
+        el.fixedFee,
+        el.rtoPct,
+        el.cpa,
+        el.dailyOrders
+      ].forEach((input) => {
+        input.addEventListener("input", () => {
+          activePresetId = "";
+          renderPresets();
+          updateAll();
+        });
+      });
+
+      [el.simRto, el.simPrice, el.simCpa].forEach((ctrl) => {
+        if (ctrl) ctrl.addEventListener("input", updateAll);
+      });
+
+      el.gstOnFees.addEventListener("change", () => {
+        activePresetId = "";
+        renderPresets();
+        updateAll();
+      });
+      el.btnResetSim.addEventListener("click", () => resetSliders(true));
+      el.btnSaveSku.addEventListener("click", saveCurrentSku);
+      el.btnReset.addEventListener("click", () => {
+        applyPreset(MODES[currentMode].presets[0]);
+        showToast("Reset to default preset");
+      });
+
+      el.btnExportCsv.addEventListener("click", exportCsv);
+      el.btnSampleCsv.addEventListener("click", downloadSampleCsv);
+      el.btnImportCsv.addEventListener("click", () => {
+        el.csvFileInput.value = "";
+        el.csvFileInput.click();
+      });
+      el.csvFileInput.addEventListener("change", (e) => {
+        handleCsvImport(e.target.files[0]);
+      });
+
+      el.skuTableBody.addEventListener("click", (e) => {
+        const loadBtn = e.target.closest("[data-load]");
+        const delBtn = e.target.closest("[data-del]");
+        if (loadBtn) {
+          const id = loadBtn.getAttribute("data-load");
+          const found = savedSkus.find((s) => s.id === id);
+          if (found) {
+            setMode(found.mode || "india", false);
+            applyPreset(found);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast('Loaded "' + found.skuName + '"');
+          }
+        } else if (delBtn) {
+          const id = delBtn.getAttribute("data-del");
+          savedSkus = savedSkus.filter((s) => s.id !== id);
+          persistSavedSkus();
+          renderSkuTable();
+          showToast("Removed SKU from table");
+        }
+      });
+
+      // Init
+      loadSavedSkus();
+      let initialMode = "india";
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qMode = (params.get("mode") || "").toLowerCase();
+        if (qMode === "global" || qMode === "india") {
+          initialMode = qMode;
+        }
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === "dark") {
+          document.body.classList.add("dark");
+          el.themeLabel.textContent = "Light";
+        }
+      } catch (e) {
+        // Ignore
+      }
+      setMode(initialMode, true);
+      renderSkuTable();
+    })();
+  </script>
+</body>
+</html>
